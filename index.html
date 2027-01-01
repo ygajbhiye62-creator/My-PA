@@ -254,9 +254,9 @@
         <i data-lucide="calendar-days" class="w-4 h-4 mb-1"></i>
         Calendar
       </button>
-      <button type="button" data-nav="mine" class="desktop-nav-btn flex flex-col items-center py-2 rounded-xl text-xs font-semibold transition">
+      <button type="button" data-nav="mine" class="desktop-nav-btn flex flex-col items-center py-2 rounded-xl text-[11px] font-semibold text-center leading-tight transition">
         <i data-lucide="user-round" class="w-4 h-4 mb-1"></i>
-        Mine
+        <span id="desktopTrackerNavLabel" class="truncate max-w-full">My PA Harsh</span>
       </button>
     </div>
   </aside>
@@ -284,26 +284,26 @@
     <!-- ==================== VIEW 1: TASKS ==================== -->
     <main id="view-tasks" class="flex-1 flex flex-col overflow-hidden">
       <!-- Top Header -->
-      <header class="safe-top-header bg-card border-b border-subtle px-4 pt-3 pb-2.5 sticky top-0 z-20">
+      <header class="safe-top-header accent-bg text-white px-4 pt-3 pb-3 sticky top-0 z-20 shadow-sm transition-colors duration-200">
         <div class="max-w-4xl mx-auto">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <button id="openDrawerBtn" type="button" class="lg:hidden p-2 -ml-1 rounded-xl hover:bg-elevated" aria-label="Open menu">
+              <button id="openDrawerBtn" type="button" class="lg:hidden p-2 -ml-1 rounded-xl hover:bg-white/15 text-white transition" aria-label="Open menu">
                 <i data-lucide="menu" class="w-5 h-5"></i>
               </button>
-              <h2 id="tasksHeaderTitle" class="text-lg font-bold truncate">Tasks</h2>
-              <span id="activeFilterBadge" class="hidden text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Starred</span>
+              <h2 id="tasksHeaderTitle" class="text-lg font-bold tracking-tight truncate">Tasks</h2>
+              <span id="activeFilterBadge" class="hidden text-xs font-semibold px-2 py-0.5 rounded-full bg-white/20 text-white">Starred</span>
             </div>
 
             <div class="flex items-center gap-1">
-              <button id="toggleSearchBtn" type="button" class="p-2 rounded-xl hover:bg-elevated text-muted hover:text-main transition" aria-label="Search tasks">
+              <button id="toggleSearchBtn" type="button" class="p-2 rounded-xl hover:bg-white/15 text-white transition" aria-label="Search tasks">
                 <i data-lucide="search" class="w-5 h-5"></i>
               </button>
               <div class="relative">
-                <button id="sortMenuBtn" type="button" class="p-2 rounded-xl hover:bg-elevated text-muted hover:text-main transition" aria-label="Sort and view options">
+                <button id="sortMenuBtn" type="button" class="p-2 rounded-xl hover:bg-white/15 text-white transition" aria-label="Sort and view options">
                   <i data-lucide="more-vertical" class="w-5 h-5"></i>
                 </button>
-                <div id="sortDropdown" class="hidden absolute right-0 mt-1.5 w-52 bg-card border border-subtle rounded-2xl shadow-xl py-1.5 z-30">
+                <div id="sortDropdown" class="hidden absolute right-0 mt-1.5 w-52 bg-card text-main border border-subtle rounded-2xl shadow-xl py-1.5 z-30">
                   <div class="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted">Sort By</div>
                   <button type="button" data-sort="due" class="sort-opt w-full text-left px-3 py-2 text-sm hover:bg-elevated flex items-center justify-between">
                     <span>Due Date &amp; Time</span>
@@ -334,9 +334,9 @@
           <!-- Collapsible Search Bar -->
           <div id="searchBarWrap" class="hidden mt-2.5">
             <div class="relative">
-              <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input id="searchInput" type="text" placeholder="Search tasks, notes, or subtasks..." class="w-full pl-10 pr-9 py-2 rounded-xl bg-elevated border border-subtle text-sm focus:outline-none focus:ring-2" style="--tw-ring-color: var(--accent-ring);" />
-              <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg hover:bg-card text-muted" aria-label="Clear search">
+              <i data-lucide="search" class="w-4 h-4 text-white/80 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="searchInput" type="text" placeholder="Search tasks, notes, or subtasks..." class="w-full pl-10 pr-9 py-2 rounded-xl bg-white/15 border border-white/25 text-sm text-white placeholder-white/75 focus:outline-none focus:bg-white/20" />
+              <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg hover:bg-white/20 text-white" aria-label="Clear search">
                 <i data-lucide="x" class="w-4 h-4"></i>
               </button>
             </div>
@@ -371,20 +371,20 @@
 
     <!-- ==================== VIEW 2: CALENDAR ==================== -->
     <main id="view-calendar" class="hidden flex-1 flex-col overflow-hidden">
-      <header class="safe-top-header bg-card border-b border-subtle px-4 py-3 sticky top-0 z-20">
+      <header class="safe-top-header accent-bg text-white px-4 py-3.5 sticky top-0 z-20 shadow-sm transition-colors duration-200">
         <div class="max-w-4xl mx-auto flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <button type="button" class="open-drawer-mobile lg:hidden p-2 -ml-1 rounded-xl hover:bg-elevated" aria-label="Open menu">
+            <button type="button" class="open-drawer-mobile lg:hidden p-2 -ml-1 rounded-xl hover:bg-white/15 text-white transition" aria-label="Open menu">
               <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
-            <h2 id="calMonthLabel" class="text-lg font-bold">January 2027</h2>
+            <h2 id="calMonthLabel" class="text-lg font-bold tracking-tight">January 2027</h2>
           </div>
           <div class="flex items-center gap-1.5">
-            <button id="calTodayBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold accent-soft-bg accent-text hover:opacity-90 transition">Today</button>
-            <button id="calPrevBtn" type="button" class="p-2 rounded-xl hover:bg-elevated" aria-label="Previous month">
+            <button id="calTodayBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/20 text-white hover:bg-white/30 transition">Today</button>
+            <button id="calPrevBtn" type="button" class="p-2 rounded-xl hover:bg-white/15 text-white transition" aria-label="Previous month">
               <i data-lucide="chevron-left" class="w-5 h-5"></i>
             </button>
-            <button id="calNextBtn" type="button" class="p-2 rounded-xl hover:bg-elevated" aria-label="Next month">
+            <button id="calNextBtn" type="button" class="p-2 rounded-xl hover:bg-white/15 text-white transition" aria-label="Next month">
               <i data-lucide="chevron-right" class="w-5 h-5"></i>
             </button>
           </div>
@@ -441,17 +441,20 @@
       </div>
     </main>
 
-    <!-- ==================== VIEW 3: MINE (STATS & PROGRESS) ==================== -->
+    <!-- ==================== VIEW 3: MY TRACKER PA (STATS & PROGRESS) ==================== -->
     <main id="view-mine" class="hidden flex-1 flex-col overflow-hidden">
-      <header class="safe-top-header bg-card border-b border-subtle px-4 py-3 sticky top-0 z-20">
+      <header class="safe-top-header accent-bg text-white px-4 py-3.5 sticky top-0 z-20 shadow-sm transition-colors duration-200">
         <div class="max-w-4xl mx-auto flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <button type="button" class="open-drawer-mobile lg:hidden p-2 -ml-1 rounded-xl hover:bg-elevated" aria-label="Open menu">
+            <button type="button" class="open-drawer-mobile lg:hidden p-2 -ml-1 rounded-xl hover:bg-white/15 text-white transition" aria-label="Open menu">
               <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
-            <h2 class="text-lg font-bold">Mine</h2>
+            <h2 id="trackerHeaderTitle" class="text-lg font-bold tracking-tight truncate">My PA Harsh</h2>
+            <button id="editTrackerNameBtn" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-white/90 hover:text-white transition" aria-label="Edit tracker tab name">
+              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            </button>
           </div>
-          <button id="mineThemeBtn" type="button" class="p-2 rounded-xl hover:bg-elevated text-muted hover:text-main" aria-label="Customize theme">
+          <button id="mineThemeBtn" type="button" class="p-2 rounded-xl hover:bg-white/15 text-white transition" aria-label="Customize theme">
             <i data-lucide="palette" class="w-5 h-5"></i>
           </button>
         </div>
@@ -459,39 +462,74 @@
 
       <div class="flex-1 overflow-y-auto px-4 pt-4 pb-28 lg:pb-12">
         <div class="max-w-4xl mx-auto space-y-5">
-          <!-- Profile Header -->
-          <section class="bg-card border border-subtle rounded-2xl p-4 flex items-center justify-between gap-4 shadow-sm">
-            <div class="flex items-center gap-3.5">
-              <div class="w-14 h-14 rounded-2xl accent-soft-bg accent-text flex items-center justify-center text-xl font-bold" id="profileInitials">TD</div>
-              <div>
-                <div class="flex items-center gap-2">
-                  <h3 id="profileNameDisplay" class="text-base font-bold">Daily Planner</h3>
-                  <button id="editProfileNameBtn" type="button" class="p-1 rounded-lg hover:bg-elevated text-muted" aria-label="Edit profile name">
-                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                  </button>
+          <!-- Profile Header + Today's Progress Bar -->
+          <section class="bg-card border border-subtle rounded-2xl p-4 shadow-sm space-y-3.5">
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-14 h-14 rounded-2xl accent-soft-bg accent-text flex items-center justify-center text-xl font-bold shrink-0" id="profileInitials">TD</div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <h3 id="profileNameDisplay" class="text-base font-bold truncate">Daily Planner</h3>
+                    <button id="editProfileNameBtn" type="button" class="p-1 rounded-lg hover:bg-elevated text-muted shrink-0" aria-label="Edit profile name">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                  <p id="profileSubtitle" class="text-xs text-muted mt-0.5">Keep your life and work organized</p>
                 </div>
-                <p id="profileSubtitle" class="text-xs text-muted mt-0.5">Keep your life and work organized</p>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[11px] text-muted">Overall Rate</div>
+                <div id="profileCompletionRate" class="text-xl font-extrabold accent-text">0%</div>
               </div>
             </div>
-            <div class="text-right hidden sm:block">
-              <div class="text-xs text-muted">Completion Rate</div>
-              <div id="profileCompletionRate" class="text-xl font-extrabold accent-text">0%</div>
+            <div class="pt-2.5 border-t border-subtle">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-semibold text-main">Today's Progress</span>
+                <span id="todayProgressLabel" class="font-bold accent-text">0/0 tasks (0%)</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-elevated overflow-hidden">
+                <div id="todayProgressBar" class="h-full rounded-full accent-bg transition-all duration-300" style="width:0%"></div>
+              </div>
             </div>
           </section>
 
-          <!-- Tasks Overview KPI Cards -->
+          <!-- Tasks Overview KPI Cards (4 Live Metrics) -->
           <section>
-            <h3 class="text-sm font-bold text-muted uppercase tracking-wider mb-2.5">Tasks Overview</h3>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="bg-card border border-subtle rounded-2xl p-4 text-center shadow-sm">
-                <div id="statCompletedCount" class="text-3xl font-extrabold accent-text">0</div>
-                <div class="text-xs font-medium text-muted mt-1">Completed Tasks</div>
+            <h3 class="text-xs font-bold text-muted uppercase tracking-wider mb-2.5">Dashboard Overview</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="bg-card border border-subtle rounded-2xl p-3.5 text-center shadow-sm">
+                <div id="statCompletedCount" class="text-2xl font-extrabold accent-text">0</div>
+                <div class="text-xs font-semibold text-main mt-0.5">Completed</div>
+                <div id="statCompletedToday" class="text-[11px] text-emerald-500 font-semibold mt-0.5">0 today</div>
               </div>
-              <div class="bg-card border border-subtle rounded-2xl p-4 text-center shadow-sm">
-                <div id="statPendingCount" class="text-3xl font-extrabold text-amber-500">0</div>
-                <div class="text-xs font-medium text-muted mt-1">Pending Tasks</div>
+              <div class="bg-card border border-subtle rounded-2xl p-3.5 text-center shadow-sm">
+                <div id="statPendingCount" class="text-2xl font-extrabold text-amber-500">0</div>
+                <div class="text-xs font-semibold text-main mt-0.5">Pending</div>
+                <div id="statOverdueCount" class="text-[11px] text-muted font-semibold mt-0.5">0 overdue</div>
+              </div>
+              <div class="bg-card border border-subtle rounded-2xl p-3.5 text-center shadow-sm">
+                <div id="statGoalsCount" class="text-2xl font-extrabold text-violet-500">0/0</div>
+                <div class="text-xs font-semibold text-main mt-0.5">Big Goals</div>
+                <div id="statGoalsPct" class="text-[11px] text-muted font-semibold mt-0.5">0% ticked</div>
+              </div>
+              <div class="bg-card border border-subtle rounded-2xl p-3.5 text-center shadow-sm">
+                <div id="statStreakCount" class="text-2xl font-extrabold text-emerald-500">0d</div>
+                <div class="text-xs font-semibold text-main mt-0.5">Day Streak</div>
+                <div id="statSubtasksCount" class="text-[11px] text-muted font-semibold mt-0.5">0/0 sub-tasks</div>
               </div>
             </div>
+          </section>
+
+          <!-- Big Goal Events Tracker -->
+          <section class="bg-card border border-subtle rounded-2xl p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <i data-lucide="trophy" class="w-4 h-4 accent-text"></i>
+                <h3 class="text-sm font-bold">Big Goal Events Progress</h3>
+              </div>
+              <button id="mineAddGoalBtn" type="button" class="accent-soft-bg accent-text text-xs font-bold px-2.5 py-1 rounded-xl hover:opacity-90 transition">+ New Goal</button>
+            </div>
+            <div id="mineGoalsList" class="space-y-2.5"></div>
           </section>
 
           <!-- Completion of Daily Tasks Chart -->
@@ -508,7 +546,27 @@
             </div>
           </section>
 
-          <!-- Two-Column Grid on Tablet/Desktop: Next 7 Days + Category Distribution -->
+          <!-- Two-Column Grid: Category Progress Breakdown + Pending Doughnut -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <section class="bg-card border border-subtle rounded-2xl p-4 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold">Category Progress</h3>
+                <span id="mineCatTotalLabel" class="text-xs text-muted">0 categories</span>
+              </div>
+              <div id="mineCategoryBreakdown" class="space-y-3 max-h-60 overflow-y-auto pr-1"></div>
+            </section>
+
+            <section class="bg-card border border-subtle rounded-2xl p-4 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold">Pending Tasks in Categories</h3>
+              </div>
+              <div class="relative h-56">
+                <canvas id="categoryDoughnutChart"></canvas>
+              </div>
+            </section>
+          </div>
+
+          <!-- Two-Column Grid: Next 7 Days + Active Repeating Routines -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <section class="bg-card border border-subtle rounded-2xl p-4 shadow-sm">
               <div class="flex items-center justify-between mb-3">
@@ -520,11 +578,12 @@
 
             <section class="bg-card border border-subtle rounded-2xl p-4 shadow-sm">
               <div class="flex items-center justify-between mb-3">
-                <h3 class="text-sm font-bold">Pending Tasks in Categories</h3>
+                <h3 class="text-sm font-bold flex items-center gap-1.5">
+                  <i data-lucide="repeat" class="w-4 h-4 accent-text"></i> Repeating Routines
+                </h3>
+                <span id="mineRepeatCount" class="text-xs font-semibold text-muted">0 active</span>
               </div>
-              <div class="relative h-56">
-                <canvas id="categoryDoughnutChart"></canvas>
-              </div>
+              <div id="mineRepeatList" class="space-y-2 max-h-60 overflow-y-auto"></div>
             </section>
           </div>
         </div>
@@ -546,9 +605,9 @@
         <i data-lucide="calendar-days" class="w-5 h-5 mb-0.5"></i>
         <span>Calendar</span>
       </button>
-      <button type="button" data-nav="mine" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-semibold transition">
+      <button type="button" data-nav="mine" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold leading-tight text-center transition">
         <i data-lucide="user-round" class="w-5 h-5 mb-0.5"></i>
-        <span>Mine</span>
+        <span id="mobileTrackerNavLabel" class="truncate max-w-[96px]">My PA Harsh</span>
       </button>
     </nav>
   </div>
@@ -601,10 +660,12 @@
             <label for="taskRepeatInput" class="block text-xs font-semibold text-muted mb-1">Repeat Task</label>
             <select id="taskRepeatInput" class="w-full px-3 py-2.5 rounded-xl bg-elevated border border-subtle text-sm focus:outline-none">
               <option value="none">No Repeat</option>
-              <option value="daily">Daily</option>
+              <option value="daily">Next Day (Tomorrow)</option>
+              <option value="after_tomorrow">After Tomorrow (+2 Days)</option>
               <option value="weekly">Weekly</option>
               <option value="monthly">Monthly</option>
               <option value="yearly">Yearly</option>
+              <option value="custom">Custom...</option>
             </select>
           </div>
           <div>
@@ -614,6 +675,26 @@
               <option value="high">High (Red)</option>
               <option value="medium">Medium (Amber)</option>
               <option value="low">Low (Blue)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Custom Repeat Options -->
+        <div id="customRepeatWrap" class="hidden p-3 rounded-2xl bg-elevated border border-subtle space-y-2.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-muted">When ticked, reappear after:</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-repeat-preset="1:days" class="repeat-preset-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-card border border-subtle hover:accent-border transition">Tomorrow (+1d)</button>
+            <button type="button" data-repeat-preset="2:days" class="repeat-preset-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-card border border-subtle hover:accent-border transition">After Tomorrow (+2d)</button>
+            <button type="button" data-repeat-preset="3:days" class="repeat-preset-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-card border border-subtle hover:accent-border transition">Every 3 Days</button>
+            <button type="button" data-repeat-preset="2:weeks" class="repeat-preset-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-card border border-subtle hover:accent-border transition">Every 2 Weeks</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-muted">Every</span>
+            <input id="taskRepeatEveryInput" type="number" min="1" max="365" value="2" class="w-20 px-3 py-1.5 rounded-xl bg-card border border-subtle text-sm font-semibold text-center focus:outline-none" />
+            <select id="taskRepeatUnitInput" class="flex-1 px-3 py-1.5 rounded-xl bg-card border border-subtle text-sm font-medium focus:outline-none">
+              <option value="days">Day(s)</option>
+              <option value="weeks">Week(s)</option>
+              <option value="months">Month(s)</option>
             </select>
           </div>
         </div>
@@ -822,6 +903,20 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: EDIT TRACKER TAB NAME ==================== -->
+  <div id="trackerNameModal" class="fixed inset-0 z-50 modal-backdrop hidden flex items-center justify-center p-4">
+    <div class="bg-card border border-subtle w-full max-w-xs rounded-3xl shadow-2xl p-5 animate-slide-up">
+      <h3 class="text-base font-bold mb-3">Rename Tracker Tab</h3>
+      <form id="trackerNameForm" class="space-y-3">
+        <input id="trackerNameInput" type="text" required maxlength="24" placeholder="e.g., My PA Harsh" class="w-full px-3.5 py-2.5 rounded-xl bg-elevated border border-subtle text-sm focus:outline-none" />
+        <div class="flex justify-end gap-2">
+          <button id="cancelTrackerNameBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-elevated">Cancel</button>
+          <button type="submit" class="accent-bg text-white px-4 py-2 rounded-xl text-xs font-bold">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: ADD / EDIT BIG GOAL EVENT ==================== -->
   <div id="goalEventModal" class="fixed inset-0 z-50 modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-card border border-subtle w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-slide-up max-h-[92vh] flex flex-col">
@@ -943,6 +1038,7 @@
 
         return {
           profileName: 'Daily Planner',
+          trackerTabName: 'My PA Harsh',
           allTabLabel: 'All',
           theme: 'blue',
           darkMode: false,
@@ -1225,13 +1321,35 @@
         return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
       }
 
-      function nextRepeatDate(iso, repeat) {
-        const base = iso ? new Date(iso + 'T00:00:00') : new Date();
+      function nextRepeatDate(iso, repeat, customEvery = 1, customUnit = 'days') {
+        const today = addDaysISO(0);
+        const anchorISO = (!iso || iso < today) ? today : iso;
+        const base = new Date(anchorISO + 'T00:00:00');
         if (repeat === 'daily') base.setDate(base.getDate() + 1);
+        else if (repeat === 'after_tomorrow') base.setDate(base.getDate() + 2);
         else if (repeat === 'weekly') base.setDate(base.getDate() + 7);
         else if (repeat === 'monthly') base.setMonth(base.getMonth() + 1);
         else if (repeat === 'yearly') base.setFullYear(base.getFullYear() + 1);
+        else if (repeat === 'custom') {
+          const n = Math.max(1, Number(customEvery) || 1);
+          if (customUnit === 'weeks') base.setDate(base.getDate() + n * 7);
+          else if (customUnit === 'months') base.setMonth(base.getMonth() + n);
+          else base.setDate(base.getDate() + n);
+        }
         return toISODate(base);
+      }
+
+      function formatRepeatLabel(task) {
+        if (!task.repeat || task.repeat === 'none') return '';
+        if (task.repeat === 'daily') return 'Next day';
+        if (task.repeat === 'after_tomorrow') return 'After tomorrow (+2d)';
+        if (task.repeat !== 'custom') return task.repeat;
+        const n = Math.max(1, Number(task.repeatEvery) || 1);
+        const u = task.repeatUnit || 'days';
+        if (u === 'days' && n === 1) return 'Next day (+1d)';
+        if (u === 'days' && n === 2) return 'After tomorrow (+2d)';
+        const unitLabel = n === 1 ? u.replace(/s$/, '') : u;
+        return `Every ${n} ${unitLabel}`;
       }
 
       function getCategory(catId) {
@@ -1244,7 +1362,16 @@
         const themeObj = THEMES.find(t => t.id === state.theme) || THEMES[0];
         document.getElementById('currentThemeLabel').textContent = state.darkMode ? `${themeObj.name} · Dark` : themeObj.name;
         const metaTheme = document.getElementById('metaThemeColor');
-        if (metaTheme) metaTheme.setAttribute('content', state.darkMode ? '#111827' : themeObj.hex);
+        if (metaTheme) metaTheme.setAttribute('content', themeObj.hex);
+        try {
+          if (window.median && window.median.statusbar && typeof window.median.statusbar.set === 'function') {
+            window.median.statusbar.set({
+              style: 'dark',
+              color: themeObj.hex.replace('#', ''),
+              overlay: false
+            });
+          }
+        } catch (e) {}
 
         const darkToggle = document.getElementById('darkModeToggle');
         const darkKnob = document.getElementById('darkModeKnob');
@@ -1274,6 +1401,14 @@
         document.documentElement.style.setProperty('--mobile-top-extra', `${topPx}px`);
         const topSel = document.getElementById('topSpacingSelect');
         if (topSel) topSel.value = String(topPx);
+
+        const trackerName = state.trackerTabName || 'My PA Harsh';
+        const hdr = document.getElementById('trackerHeaderTitle');
+        const mob = document.getElementById('mobileTrackerNavLabel');
+        const dsk = document.getElementById('desktopTrackerNavLabel');
+        if (hdr) hdr.textContent = trackerName;
+        if (mob) mob.textContent = trackerName;
+        if (dsk) dsk.textContent = trackerName;
       }
 
       function switchTab(tab) {
@@ -1394,19 +1529,19 @@
         wrap.innerHTML = items.map(c => {
           const active = !state.starredOnly && state.selectedCategory === c.id;
           return `
-            <div class="inline-flex items-center rounded-full shrink-0 transition ${active ? 'accent-bg text-white shadow-sm' : 'bg-elevated text-muted hover:text-main'}">
-              <button type="button" data-pill-cat="${escapeHtml(c.id)}" class="pl-3.5 ${active ? 'pr-1.5' : 'pr-3.5'} py-1.5 text-xs font-semibold whitespace-nowrap">
+            <div class="inline-flex items-center rounded-full shrink-0 transition ${active ? 'bg-white accent-text shadow-sm' : 'bg-white/15 text-white/90 hover:bg-white/25'}">
+              <button type="button" data-pill-cat="${escapeHtml(c.id)}" class="pl-3.5 ${active ? 'pr-1.5' : 'pr-3.5'} py-1.5 text-xs font-bold whitespace-nowrap">
                 ${escapeHtml(c.name)}
               </button>
               ${active ? `
-                <button type="button" data-pill-edit="${escapeHtml(c.id)}" class="pr-2.5 pl-1 py-1.5 hover:opacity-80 flex items-center" aria-label="Edit ${escapeHtml(c.name)}">
+                <button type="button" data-pill-edit="${escapeHtml(c.id)}" class="pr-2.5 pl-1 py-1.5 hover:opacity-75 flex items-center" aria-label="Edit ${escapeHtml(c.name)}">
                   <i data-lucide="pencil" class="w-3 h-3"></i>
                 </button>
               ` : ''}
             </div>
           `;
         }).join('') + `
-          <button type="button" id="pillAddCatBtn" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 border border-dashed border-subtle text-muted hover:text-main hover:bg-elevated flex items-center gap-1 transition" aria-label="Add new category">
+          <button type="button" id="pillAddCatBtn" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 border border-dashed border-white/45 text-white hover:bg-white/20 flex items-center gap-1 transition" aria-label="Add new category">
             <i data-lucide="plus" class="w-3.5 h-3.5"></i> New
           </button>
         `;
@@ -1493,8 +1628,8 @@
                   ` : ''}
                   ${task.dueTime ? `<i data-lucide="bell" class="w-3 h-3 ${isOverdue ? 'text-rose-500' : 'accent-text'}"></i>` : ''}
                   ${task.repeat && task.repeat !== 'none' ? `
-                    <span class="inline-flex items-center gap-0.5 capitalize">
-                      <i data-lucide="repeat" class="w-3 h-3"></i>${escapeHtml(task.repeat)}
+                    <span class="inline-flex items-center gap-0.5 ${task.repeat === 'custom' ? '' : 'capitalize'}">
+                      <i data-lucide="repeat" class="w-3 h-3"></i>${escapeHtml(formatRepeatLabel(task))}
                     </span>
                   ` : ''}
                   ${totalSub > 0 ? `
@@ -1550,7 +1685,7 @@
         task.completedAt = addDaysISO(0);
         playChime(680);
         if (task.repeat && task.repeat !== 'none') {
-          const nextDate = nextRepeatDate(task.dueDate || addDaysISO(0), task.repeat);
+          const nextDate = nextRepeatDate(task.dueDate || addDaysISO(0), task.repeat, task.repeatEvery, task.repeatUnit);
           state.tasks.push({
             ...task,
             id: 't_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
@@ -1560,7 +1695,7 @@
             reminded: false,
             subtasks: (task.subtasks || []).map(s => ({ ...s, done: false }))
           });
-          return `Completed! Next ${task.repeat} task scheduled for ${formatDisplayDate(nextDate)}`;
+          return `Ticked! Re-scheduled for ${formatDisplayDate(nextDate)}`;
         }
         return defaultMsg || 'Task completed!';
       }
@@ -1975,23 +2110,135 @@
         attachGoalCardListeners(container);
       }
 
-      // ==================== MINE VIEW (ANALYTICS) ====================
+      // ==================== MINE VIEW (ANALYTICS DASHBOARD) ====================
       function renderMine() {
         document.getElementById('profileNameDisplay').textContent = state.profileName || 'Daily Planner';
         const initials = (state.profileName || 'TD').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'TD';
         document.getElementById('profileInitials').textContent = initials;
 
+        const today = addDaysISO(0);
         const completedCount = state.tasks.filter(t => t.completed).length;
+        const completedToday = state.tasks.filter(t => t.completed && t.completedAt === today).length;
         const pendingCount = state.tasks.filter(t => !t.completed).length;
+        const overdueCount = state.tasks.filter(t => !t.completed && t.dueDate && t.dueDate < today).length;
         const total = completedCount + pendingCount;
         const rate = total > 0 ? Math.round((completedCount / total) * 100) : 0;
 
+        // Today's progress bar (tasks due today + tasks completed today)
+        const dueTodayPending = state.tasks.filter(t => !t.completed && (!t.dueDate || t.dueDate === today)).length;
+        const todayTotal = dueTodayPending + completedToday;
+        const todayPct = todayTotal > 0 ? Math.round((completedToday / todayTotal) * 100) : 0;
+        document.getElementById('todayProgressLabel').textContent = `${completedToday}/${todayTotal} tasks (${todayPct}%)`;
+        document.getElementById('todayProgressBar').style.width = `${todayPct}%`;
+
+        // Streak & Sub-tasks KPIs
+        const completedDates = new Set(state.tasks.filter(t => t.completed && t.completedAt).map(t => t.completedAt));
+        let streak = 0;
+        for (let i = 0; i < 60; i++) {
+          if (completedDates.has(addDaysISO(-i))) streak++;
+          else if (i > 0) break;
+        }
+        let subTotal = 0;
+        let subDone = 0;
+        state.tasks.forEach(t => {
+          (t.subtasks || []).forEach(s => {
+            subTotal++;
+            if (s.done) subDone++;
+          });
+        });
+
+        // Big Goals KPIs
+        const goals = state.goalEvents || [];
+        const goalsDone = goals.filter(g => getGoalProgress(g).isCompleted).length;
+        const goalsPct = goals.length > 0 ? Math.round((goalsDone / goals.length) * 100) : 0;
+
         document.getElementById('statCompletedCount').textContent = String(completedCount);
+        document.getElementById('statCompletedToday').textContent = `${completedToday} today`;
         document.getElementById('statPendingCount').textContent = String(pendingCount);
+        const overdueEl = document.getElementById('statOverdueCount');
+        overdueEl.textContent = overdueCount > 0 ? `${overdueCount} overdue` : 'All on track';
+        overdueEl.className = `text-[11px] font-semibold mt-0.5 ${overdueCount > 0 ? 'text-rose-500' : 'text-emerald-500'}`;
+        document.getElementById('statGoalsCount').textContent = `${goalsDone}/${goals.length}`;
+        document.getElementById('statGoalsPct').textContent = `${goalsPct}% ticked`;
+        document.getElementById('statStreakCount').textContent = `${streak}d`;
+        document.getElementById('statSubtasksCount').textContent = `${subDone}/${subTotal} sub-tasks`;
         document.getElementById('profileCompletionRate').textContent = `${rate}%`;
 
+        // Big Goal Events Progress List on Dashboard
+        const mineGoalsEl = document.getElementById('mineGoalsList');
+        if (goals.length === 0) {
+          mineGoalsEl.innerHTML = '<div class="text-xs text-muted py-3 text-center">No Big Goal Events yet. Tap "+ New Goal" to track weekly or monthly milestones.</div>';
+        } else {
+          mineGoalsEl.innerHTML = goals.map(g => {
+            const prog = getGoalProgress(g);
+            const cat = getCategory(g.category);
+            return `
+              <div data-mine-edit-goal="${escapeHtml(g.id)}" class="p-3 rounded-2xl bg-elevated border ${prog.isCompleted ? 'border-emerald-500/40' : 'border-subtle'} cursor-pointer hover:opacity-95 transition">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${escapeHtml(prog.isCompleted ? '#10b981' : g.color)}"></span>
+                    <span class="text-xs font-bold truncate ${prog.isCompleted ? 'text-emerald-600 dark:text-emerald-400' : 'text-main'}">${escapeHtml(g.title)}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-card border border-subtle text-muted shrink-0">${escapeHtml(cat.name)}</span>
+                  </div>
+                  <span class="text-[11px] font-bold shrink-0 ${prog.isCompleted ? 'text-emerald-500' : 'accent-text'}">${prog.isCompleted ? '✓ Ticked' : `${prog.done}/${prog.total} (${prog.pct}%)`}</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-card overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-300" style="width:${prog.pct}%; background:${escapeHtml(prog.isCompleted ? '#10b981' : g.color)};"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          mineGoalsEl.querySelectorAll('[data-mine-edit-goal]').forEach(el => {
+            el.addEventListener('click', () => openGoalEventModal(el.getAttribute('data-mine-edit-goal')));
+          });
+        }
+
+        // Category Progress Breakdown
+        const catBreakdownEl = document.getElementById('mineCategoryBreakdown');
+        document.getElementById('mineCatTotalLabel').textContent = `${state.categories.length} categories`;
+        const catStats = state.categories.map(c => {
+          const allInCat = state.tasks.filter(t => t.category === c.id);
+          const doneInCat = allInCat.filter(t => t.completed).length;
+          return { ...c, total: allInCat.length, done: doneInCat, pending: allInCat.length - doneInCat };
+        });
+        const uncatTasks = state.tasks.filter(t => !state.categories.some(c => c.id === t.category));
+        if (uncatTasks.length > 0) {
+          catStats.push({ id: 'none', name: 'General', color: '#64748b', total: uncatTasks.length, done: uncatTasks.filter(t => t.completed).length, pending: uncatTasks.filter(t => !t.completed).length });
+        }
+
+        if (catStats.length === 0) {
+          catBreakdownEl.innerHTML = '<div class="text-xs text-muted py-6 text-center">No categories yet.</div>';
+        } else {
+          catBreakdownEl.innerHTML = catStats.map(c => {
+            const pct = c.total > 0 ? Math.round((c.done / c.total) * 100) : 0;
+            return `
+              <div data-mine-cat="${escapeHtml(c.id)}" class="cursor-pointer hover:opacity-90">
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="flex items-center gap-2 font-semibold truncate">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${escapeHtml(c.color)}"></span>
+                    <span class="truncate">${escapeHtml(c.name)}</span>
+                  </span>
+                  <span class="text-[11px] text-muted shrink-0">${c.done}/${c.total} done (${pct}%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-elevated overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${escapeHtml(c.color)};"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          catBreakdownEl.querySelectorAll('[data-mine-cat]').forEach(el => {
+            el.addEventListener('click', () => {
+              const cid = el.getAttribute('data-mine-cat');
+              state.selectedCategory = cid === 'none' ? 'all' : cid;
+              state.starredOnly = false;
+              saveState();
+              renderDrawer();
+              switchTab('tasks');
+            });
+          });
+        }
+
         // Next 7 days pending tasks
-        const today = addDaysISO(0);
         const in7 = addDaysISO(7);
         const upcoming = sortTasks(state.tasks.filter(t => !t.completed && t.dueDate && t.dueDate >= today && t.dueDate <= in7));
         document.getElementById('next7Count').textContent = `${upcoming.length} pending`;
@@ -2013,6 +2260,27 @@
           }).join('');
           next7El.querySelectorAll('[data-open-task]').forEach(el => {
             el.addEventListener('click', () => openTaskModal(el.getAttribute('data-open-task')));
+          });
+        }
+
+        // Active Repeating Routines list
+        const repeating = sortTasks(state.tasks.filter(t => !t.completed && t.repeat && t.repeat !== 'none'));
+        document.getElementById('mineRepeatCount').textContent = `${repeating.length} active`;
+        const repeatEl = document.getElementById('mineRepeatList');
+        if (repeating.length === 0) {
+          repeatEl.innerHTML = '<div class="text-xs text-muted py-6 text-center">No repeating tasks set yet.</div>';
+        } else {
+          repeatEl.innerHTML = repeating.map(t => `
+            <div data-open-repeat="${escapeHtml(t.id)}" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-elevated hover:opacity-90 cursor-pointer">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold truncate">${escapeHtml(t.title)}</div>
+                <div class="text-[10px] accent-text font-semibold mt-0.5 capitalize">${escapeHtml(formatRepeatLabel(t))}</div>
+              </div>
+              <span class="text-[11px] text-muted shrink-0">${escapeHtml(formatDisplayDate(t.dueDate) || 'Today')}</span>
+            </div>
+          `).join('');
+          repeatEl.querySelectorAll('[data-open-repeat]').forEach(el => {
+            el.addEventListener('click', () => openTaskModal(el.getAttribute('data-open-repeat')));
           });
         }
 
@@ -2060,15 +2328,14 @@
           }
         });
 
-        // Category doughnut chart
+        // Category doughnut chart (including uncategorized/general if any)
         const catLabels = [];
         const catValues = [];
         const catColors = [];
-        state.categories.forEach(c => {
-          const cnt = state.tasks.filter(t => !t.completed && t.category === c.id).length;
-          if (cnt > 0) {
+        catStats.forEach(c => {
+          if (c.pending > 0) {
             catLabels.push(c.name);
-            catValues.push(cnt);
+            catValues.push(c.pending);
             catColors.push(c.color);
           }
         });
@@ -2157,6 +2424,9 @@
           document.getElementById('taskDateInput').value = task.dueDate || '';
           document.getElementById('taskTimeInput').value = task.dueTime || '';
           document.getElementById('taskRepeatInput').value = task.repeat || 'none';
+          document.getElementById('taskRepeatEveryInput').value = String(task.repeatEvery || 2);
+          document.getElementById('taskRepeatUnitInput').value = task.repeatUnit || 'days';
+          document.getElementById('customRepeatWrap').classList.toggle('hidden', task.repeat !== 'custom');
           document.getElementById('taskPriorityInput').value = task.priority || 'none';
           document.getElementById('taskNotesInput').value = task.notes || '';
           modalSubtasks = (task.subtasks || []).map(s => ({ ...s }));
@@ -2171,6 +2441,9 @@
           document.getElementById('taskDateInput').value = prefillDate || addDaysISO(0);
           document.getElementById('taskTimeInput').value = '';
           document.getElementById('taskRepeatInput').value = 'none';
+          document.getElementById('taskRepeatEveryInput').value = '2';
+          document.getElementById('taskRepeatUnitInput').value = 'days';
+          document.getElementById('customRepeatWrap').classList.add('hidden');
           document.getElementById('taskPriorityInput').value = 'none';
           document.getElementById('taskNotesInput').value = '';
           modalSubtasks = [];
@@ -2348,6 +2621,22 @@
         modalStarred = !modalStarred;
         updateModalStarUI();
       });
+      document.getElementById('taskRepeatInput').addEventListener('change', e => {
+        document.getElementById('customRepeatWrap').classList.toggle('hidden', e.target.value !== 'custom');
+      });
+      document.querySelectorAll('.repeat-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [every, unit] = btn.getAttribute('data-repeat-preset').split(':');
+          document.getElementById('taskRepeatEveryInput').value = every;
+          document.getElementById('taskRepeatUnitInput').value = unit;
+          document.querySelectorAll('.repeat-preset-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('accent-soft-bg', active);
+            b.classList.toggle('accent-text', active);
+            b.classList.toggle('accent-border', active);
+          });
+        });
+      });
       document.getElementById('addSubtaskBtn').addEventListener('click', () => {
         const input = document.getElementById('newSubtaskInput');
         const txt = input.value.trim();
@@ -2375,6 +2664,8 @@
           dueDate: document.getElementById('taskDateInput').value,
           dueTime: document.getElementById('taskTimeInput').value,
           repeat: document.getElementById('taskRepeatInput').value,
+          repeatEvery: Math.max(1, Number(document.getElementById('taskRepeatEveryInput').value) || 1),
+          repeatUnit: document.getElementById('taskRepeatUnitInput').value || 'days',
           priority: document.getElementById('taskPriorityInput').value,
           notes: document.getElementById('taskNotesInput').value.trim(),
           starred: modalStarred,
@@ -2703,6 +2994,24 @@
         renderMine();
       });
 
+      // Tracker tab name edit modal
+      document.getElementById('editTrackerNameBtn').addEventListener('click', () => {
+        document.getElementById('trackerNameInput').value = state.trackerTabName || 'My PA Harsh';
+        document.getElementById('trackerNameModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('trackerNameInput').focus(), 50);
+      });
+      document.getElementById('cancelTrackerNameBtn').addEventListener('click', () => document.getElementById('trackerNameModal').classList.add('hidden'));
+      document.getElementById('trackerNameForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const val = document.getElementById('trackerNameInput').value.trim();
+        if (!val) return;
+        state.trackerTabName = val;
+        saveState();
+        document.getElementById('trackerNameModal').classList.add('hidden');
+        applyTheme();
+        showToast(`Renamed to "${val}"`);
+      });
+
       // Reminder banner actions
       document.getElementById('reminderDismissBtn').addEventListener('click', () => {
         document.getElementById('reminderBanner').classList.add('hidden');
@@ -2824,6 +3133,7 @@
       });
 
       document.getElementById('openGoalEventModalBtn').addEventListener('click', () => openGoalEventModal(null));
+      document.getElementById('mineAddGoalBtn').addEventListener('click', () => openGoalEventModal(null));
       document.getElementById('openCategoryGoalBtn').addEventListener('click', () => {
         const cat = (!state.starredOnly && state.selectedCategory !== 'all') ? state.selectedCategory : null;
         openGoalEventModal(null, cat);
